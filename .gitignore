@@ -1,0 +1,102 @@
+## ====================================================================
+## Standardowy .gitignore dla projektów .NET / C# / WPF / Visual Studio
+## ====================================================================
+
+# ----------------------------------------------------------------------
+# Pliki binarne, artefakty kompilacji i foldery wyjściowe
+# ----------------------------------------------------------------------
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Bb]uild/
+[Ll]og/
+[Ll]ogs/
+Generated\ Files/
+
+# ----------------------------------------------------------------------
+# Pliki użytkownika i specyficzne dla środowisk IDE
+# ----------------------------------------------------------------------
+# Visual Studio
+.vs/
+*.user
+*.userosscache
+*.sln.docstates
+*.suo
+*.userprefs
+*.dbmdl
+*.jfm
+
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains Rider / ReSharper
+.idea/
+_ReSharper*/
+*.DotSettings.user
+
+# ----------------------------------------------------------------------
+# Pliki wrażliwe, poświadczenia, klucze i sekrety (Security & Credentials)
+# ----------------------------------------------------------------------
+*.env
+*.env.*
+*.local
+secrets.json
+appsettings*.local.json
+*.pfx
+*.p12
+*.cer
+*.key
+*.pem
+*.credentials
+*.publishsettings
+
+# ----------------------------------------------------------------------
+# Wyniki testów, raporty pokrycia kodu i profilowanie
+# ----------------------------------------------------------------------
+TestResults/
+[Tt]est[Rr]esult*/
+coverage/
+*.coverage
+*.coveragexml
+*.trx
+*.mdf
+*.ldf
+
+# ----------------------------------------------------------------------
+# Narzędzia kompilacji, pakiety NuGet i pliki tymczasowe
+# ----------------------------------------------------------------------
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+packages/
+*.nupkg
+*.snupkg
+*.tmp
+*.cache
+*.swp
+*~
+
+# ----------------------------------------------------------------------
+# Pliki zrzutów pamięci (Crash Dumps) i diagnostyki
+# ----------------------------------------------------------------------
+*.dmp
+*.mdmp
+*.crashdump
+
+# ----------------------------------------------------------------------
+# Pliki systemowe (Windows, macOS, Linux)
+# ----------------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
