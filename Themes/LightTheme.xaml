@@ -7,29 +7,29 @@
     <sys:String x:Key="ThemeIcon">🌙</sys:String>
     <sys:String x:Key="ThemeTooltip">Przełącz na tryb ciemny</sys:String>
 
-    <!-- Kolory bazowe -->
-    <Color x:Key="BackgroundColor">#F3F4F8</Color>
+    <!-- Kolory bazowe o wysokim kontraście (Nowoczesny Slate & Ocean Light) -->
+    <Color x:Key="BackgroundColor">#F1F5F9</Color>
     <Color x:Key="SurfaceColor">#FFFFFF</Color>
     <Color x:Key="CardColor">#FFFFFF</Color>
-    <Color x:Key="CardHoverColor">#F8F9FD</Color>
+    <Color x:Key="CardHoverColor">#F8FAFC</Color>
     <Color x:Key="InputBackgroundColor">#F8FAFC</Color>
-    <Color x:Key="BorderColor">#E2E8F0</Color>
-    <Color x:Key="BorderFocusColor">#6366F1</Color>
+    <Color x:Key="BorderColor">#CBD5E1</Color>
+    <Color x:Key="BorderFocusColor">#0284C7</Color>
 
     <!-- Kolory akcentów -->
-    <Color x:Key="AccentColor">#4F46E5</Color>
-    <Color x:Key="AccentHoverColor">#6366F1</Color>
-    <Color x:Key="AccentPressedColor">#4338CA</Color>
+    <Color x:Key="AccentColor">#0284C7</Color>
+    <Color x:Key="AccentHoverColor">#0EA5E9</Color>
+    <Color x:Key="AccentPressedColor">#0369A1</Color>
 
-    <!-- Kolory tekstu -->
+    <!-- Kolory tekstu spełniające normy dostępności WCAG AAA / AA -->
     <Color x:Key="TextPrimaryColor">#0F172A</Color>
-    <Color x:Key="TextSecondaryColor">#475569</Color>
-    <Color x:Key="TextMutedColor">#94A3B8</Color>
+    <Color x:Key="TextSecondaryColor">#334155</Color>
+    <Color x:Key="TextMutedColor">#475569</Color>
 
-    <!-- Kolory statusów -->
+    <!-- Kolory statusów (wysoki kontrast na jasnym tle) -->
     <Color x:Key="SuccessColor">#059669</Color>
     <Color x:Key="WarningColor">#D97706</Color>
-    <Color x:Key="DangerColor">#DC2626</Color>
+    <Color x:Key="DangerColor">#E11D48</Color>
 
     <!-- Pędzle SolidColor -->
     <SolidColorBrush x:Key="BackgroundBrush" Color="{StaticResource BackgroundColor}" />
@@ -58,28 +58,28 @@
     <!-- Pędzle paska przewijania (ScrollBar) -->
     <SolidColorBrush x:Key="ScrollBarTrackBrush" Color="Transparent" />
     <SolidColorBrush x:Key="ScrollBarThumbBrush" Color="#CBD5E1" />
-    <SolidColorBrush x:Key="ScrollBarThumbHoverBrush" Color="#4F46E5" />
+    <SolidColorBrush x:Key="ScrollBarThumbHoverBrush" Color="#0284C7" />
 
     <!-- Gradienty tła i akcentu -->
     <LinearGradientBrush x:Key="WindowGradientBrush" StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#EEF2F6" Offset="0" />
-        <GradientStop Color="#F3F4F8" Offset="0.5" />
-        <GradientStop Color="#E8ECF4" Offset="1" />
+        <GradientStop Color="#F8FAFC" Offset="0" />
+        <GradientStop Color="#F1F5F9" Offset="0.5" />
+        <GradientStop Color="#E2E8F0" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#4F46E5" Offset="0" />
-        <GradientStop Color="#7C3AED" Offset="0.5" />
-        <GradientStop Color="#9333EA" Offset="1" />
+        <GradientStop Color="#0284C7" Offset="0" />
+        <GradientStop Color="#0EA5E9" Offset="0.5" />
+        <GradientStop Color="#06B6D4" Offset="1" />
     </LinearGradientBrush>
 
     <LinearGradientBrush x:Key="PrimaryHoverGradientBrush" StartPoint="0,0" EndPoint="1,0">
-        <GradientStop Color="#6366F1" Offset="0" />
-        <GradientStop Color="#8B5CF6" Offset="0.5" />
-        <GradientStop Color="#A855F7" Offset="1" />
+        <GradientStop Color="#0369A1" Offset="0" />
+        <GradientStop Color="#0284C7" Offset="0.5" />
+        <GradientStop Color="#0EA5E9" Offset="1" />
     </LinearGradientBrush>
 
     <!-- Cień -->
-    <Color x:Key="CardShadowColor">#15000000</Color>
+    <Color x:Key="CardShadowColor">#180F172A</Color>
 
 </ResourceDictionary>

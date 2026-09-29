@@ -410,7 +410,7 @@ namespace PasswordGenerator.ViewModels
             {
                 PasswordStrength = 0;
                 StrengthLabel = "Brak hasła";
-                StrengthColor = "#64748B";
+                StrengthColor = "#94A3B8";
                 EntropyBits = 0;
                 CrackTimeEstimate = "-";
                 return;
@@ -423,11 +423,11 @@ namespace PasswordGenerator.ViewModels
 
             StrengthColor = PasswordStrength switch
             {
-                < 30 => "#EF4444", // Czerwony
-                < 55 => "#F59E0B", // Pomarańczowy
-                < 75 => "#EAB308", // Żółty
-                < 90 => "#10B981", // Zielony szmaragdowy
-                _ => "#06B6D4"     // Turkusowy / Cyjan dla bardzo silnego
+                < 30 => "#F43F5E", // Czysty, wyrazisty różano-czerwony
+                < 55 => "#F97316", // Wyraźny pomarańczowy
+                < 75 => "#D97706", // Ciepły bursztyn (doskonały kontrast na jasnym i ciemnym tle)
+                < 90 => "#10B981", // Szmaragdowy zielony
+                _ => "#0EA5E9"     // Intensywny błękit morski / cyjan dla bardzo silnego
             };
         }
 

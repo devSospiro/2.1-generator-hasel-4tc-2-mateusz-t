@@ -7,14 +7,22 @@
         xmlns:helpers="clr-namespace:PasswordGenerator.Helpers"
         mc:Ignorable="d"
         Title="Generator Haseł"
-        Width="630"
-        Height="800"
-        MinWidth="600"
+        Width="600"
+        Height="670"
+        MinWidth="480"
+        MinHeight="480"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        MaxWidth="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Width}"
         WindowStartupLocation="CenterScreen"
         WindowStyle="None"
         AllowsTransparency="True"
         Background="Transparent"
-        ResizeMode="CanMinimize">
+        ResizeMode="CanResize"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        FontFamily="Segoe UI, -apple-system, BlinkMacSystemFont, Arial, sans-serif">
 
     <Window.Triggers>
         <EventTrigger RoutedEvent="Window.Loaded">
@@ -28,14 +36,17 @@
         </EventTrigger>
     </Window.Triggers>
 
-    <!-- Zewnętrzny kontener z zaokrąglonymi rogami i cieniem -->
-    <Border Background="{DynamicResource WindowGradientBrush}"
+    <!-- Zewnętrzny kontener z zaokrąglonymi rogami, cieniem i aktywnym ClearType -->
+    <Border x:Name="RootBorder"
+            Background="{DynamicResource WindowGradientBrush}"
             BorderBrush="{DynamicResource WindowBorderBrush}"
             BorderThickness="1"
-            CornerRadius="18"
+            CornerRadius="16"
+            RenderOptions.ClearTypeHint="Enabled"
             Margin="12">
         <Border.Effect>
-            <DropShadowEffect BlurRadius="28"
+            <DropShadowEffect x:Name="WindowShadow"
+                              BlurRadius="28"
                               Direction="270"
                               ShadowDepth="6"
                               Opacity="0.35"
@@ -50,7 +61,7 @@
                 <RowDefinition Height="*" />
             </Grid.RowDefinitions>
 
-            <!-- NAGŁÓWEK OKNA Z MOŻLIWOŚCIĄ PRZECIĄGANIA -->
+            <!-- NAGŁÓWEK OKNA Z MOŻLIWOŚCIĄ PRZECIĄGANIA I DWUKLIKU -->
             <Border Grid.Row="0"
                     Background="Transparent"
                     MouseDown="Header_MouseDown"
@@ -79,12 +90,13 @@
                                        FontWeight="Bold"
                                        Foreground="{DynamicResource TextPrimaryBrush}" />
                             <TextBlock Text="Kryptograficznie bezpieczne i unikalne"
-                                       FontSize="11"
+                                       FontSize="12"
+                                       FontWeight="Medium"
                                        Foreground="{DynamicResource TextMutedBrush}" />
                         </StackPanel>
                     </StackPanel>
 
-                    <!-- Przyciski akcji okna: Motyw, Minimalizuj, Zamknij -->
+                    <!-- Przyciski akcji okna: Motyw, Minimalizuj, Maksymalizuj, Zamknij -->
                     <StackPanel Grid.Column="1"
                                 Orientation="Horizontal"
                                 VerticalAlignment="Center">
@@ -107,6 +119,18 @@
                                        Margin="0,0,0,2" />
                         </Button>
 
+                        <!-- Maksymalizuj / Przywróć -->
+                        <Button x:Name="MaximizeButton"
+                                Style="{StaticResource WindowMinimizeButtonStyle}"
+                                Click="Maximize_Click"
+                                ToolTip="Maksymalizuj / Przywróć okno">
+                            <TextBlock x:Name="MaximizeIconText"
+                                       Text="▢"
+                                       FontWeight="Bold"
+                                       FontSize="13"
+                                       Margin="0,0,0,1" />
+                        </Button>
+
                         <!-- Zamknij -->
                         <Button Style="{StaticResource WindowCloseButtonStyle}"
                                 Click="Close_Click"
@@ -119,7 +143,7 @@
                 </Grid>
             </Border>
 
-            <!-- GŁÓWNA ZAWARTOŚĆ OKNA -->
+            <!-- GŁÓWNA ZAWARTOŚĆ OKNA Z PRZEWIJANIEM -->
             <ScrollViewer Grid.Row="1"
                           helpers:SmoothScrollHelper.IsSmoothScrollEnabled="True"
                           VerticalScrollBarVisibility="Auto"
@@ -129,10 +153,6 @@
                           Padding="20,0,16,16"
                           Margin="0,0,4,8">
                 <StackPanel>
-                    <StackPanel.CacheMode>
-                        <BitmapCache EnableClearType="True" />
-                    </StackPanel.CacheMode>
-
                     <!-- KARTA 1: WYGENEROWANE HASŁO -->
                     <Border Style="{StaticResource ModernCardStyle}">
                         <StackPanel>
@@ -174,13 +194,13 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
 
-                                        <!-- Tekst hasła (z możliwością zaznaczenia) -->
+                                        <!-- Tekst hasła (z możliwością zaznaczenia i łatwym rozróżnianiem znaków) -->
                                         <TextBox Text="{Binding DisplayedPassword, Mode=OneWay}"
                                                  IsReadOnly="True"
                                                  Background="Transparent"
                                                  Foreground="{DynamicResource TextPrimaryBrush}"
-                                                 FontFamily="Consolas, Cascadia Code, Courier New"
-                                                 FontSize="19"
+                                                 FontFamily="Cascadia Mono, Cascadia Code, Consolas, Courier New"
+                                                 FontSize="18"
                                                  FontWeight="Bold"
                                                  BorderThickness="0"
                                                  VerticalAlignment="Center"
@@ -226,9 +246,10 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
-                                <StackPanel Orientation="Horizontal">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="Siła hasła: "
                                                FontSize="12"
+                                               FontWeight="Medium"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                     <TextBlock Text="{Binding StrengthLabel}"
                                                FontSize="12"
@@ -236,16 +257,17 @@
                                                Foreground="{Binding StrengthColor}" />
                                 </StackPanel>
 
-                                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
                                     <TextBlock Text="{Binding EntropyBits, StringFormat='{}{0:F0} bitów'}"
-                                               FontSize="11"
-                                               FontWeight="Medium"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
                                                Foreground="{DynamicResource TextSecondaryBrush}" />
                                     <TextBlock Text=" • "
-                                               FontSize="11"
+                                               FontSize="12"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                     <TextBlock Text="{Binding CrackTimeEstimate}"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontWeight="Medium"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </StackPanel>
                             </Grid>
@@ -290,34 +312,39 @@
                                     Value="{Binding PasswordLength, Mode=TwoWay}"
                                     Margin="0,0,0,12" />
 
-                            <!-- Szybkie presety długości (8, 12, 16, 20, 24, 32) w jednej linii -->
-                            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <!-- Szybkie presety długości (8, 12, 16, 20, 24, 32) z automatycznym zawijaniem (WrapPanel) -->
+                            <WrapPanel HorizontalAlignment="Center" Margin="0,2,0,0">
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="8 znaków"
                                         Command="{Binding SetLengthPresetCommand}"
-                                        CommandParameter="8" />
+                                        CommandParameter="8"
+                                        Margin="3" />
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="12 znaków"
                                         Command="{Binding SetLengthPresetCommand}"
-                                        CommandParameter="12" />
+                                        CommandParameter="12"
+                                        Margin="3" />
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="16 znaków"
                                         Command="{Binding SetLengthPresetCommand}"
-                                        CommandParameter="16" />
+                                        CommandParameter="16"
+                                        Margin="3" />
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="20 znaków"
                                         Command="{Binding SetLengthPresetCommand}"
-                                        CommandParameter="20" />
+                                        CommandParameter="20"
+                                        Margin="3" />
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="24 znaki"
                                         Command="{Binding SetLengthPresetCommand}"
-                                        CommandParameter="24" />
+                                        CommandParameter="24"
+                                        Margin="3" />
                                 <Button Style="{StaticResource PresetPillButtonStyle}"
                                         Content="32 znaki"
                                         Command="{Binding SetLengthPresetCommand}"
                                         CommandParameter="32"
-                                        Margin="0" />
-                            </StackPanel>
+                                        Margin="3" />
+                            </WrapPanel>
                         </StackPanel>
                     </Border>
 
@@ -340,7 +367,8 @@
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Grid.Row="1"
                                                Text="ABCDEFGHIJKLMNOPQRSTUVWXYZ"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontFamily="Cascadia Mono, Cascadia Code, Consolas, Segoe UI"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </Grid>
                             </CheckBox>
@@ -358,7 +386,8 @@
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Grid.Row="1"
                                                Text="abcdefghijklmnopqrstuvwxyz"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontFamily="Cascadia Mono, Cascadia Code, Consolas, Segoe UI"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </Grid>
                             </CheckBox>
@@ -376,7 +405,8 @@
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Grid.Row="1"
                                                Text="0123456789"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontFamily="Cascadia Mono, Cascadia Code, Consolas, Segoe UI"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </Grid>
                             </CheckBox>
@@ -394,7 +424,8 @@
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Grid.Row="1"
                                                Text="! @ # $ % ^ &amp; *"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontFamily="Cascadia Mono, Cascadia Code, Consolas, Segoe UI"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </Grid>
                             </CheckBox>
@@ -412,7 +443,8 @@
                                                Foreground="{DynamicResource TextPrimaryBrush}" />
                                     <TextBlock Grid.Row="1"
                                                Text="Eliminuje mylące znaki: 0, O, I, l, 1"
-                                               FontSize="11"
+                                               FontSize="12"
+                                               FontFamily="Cascadia Mono, Cascadia Code, Consolas, Segoe UI"
                                                Foreground="{DynamicResource TextMutedBrush}" />
                                 </Grid>
                             </CheckBox>
@@ -423,7 +455,7 @@
                     <Expander Header="Historia haseł z tej sesji"
                               Foreground="{DynamicResource TextSecondaryBrush}"
                               FontSize="13"
-                              FontWeight="Medium"
+                              FontWeight="SemiBold"
                               Margin="0,0,0,8">
                         <Border Background="{DynamicResource InputBackgroundBrush}"
                                 BorderBrush="{DynamicResource BorderBrush}"
@@ -442,7 +474,7 @@
                                                 </Grid.ColumnDefinitions>
 
                                                 <TextBlock Text="{Binding}"
-                                                           FontFamily="Consolas, monospace"
+                                                           FontFamily="Cascadia Mono, Cascadia Code, Consolas, monospace"
                                                            Foreground="{DynamicResource TextPrimaryBrush}"
                                                            FontSize="13"
                                                            VerticalAlignment="Center"
@@ -464,7 +496,7 @@
                                         Command="{Binding ClearHistoryCommand}"
                                         HorizontalAlignment="Right"
                                         Margin="0,6,0,0">
-                                    <TextBlock Text="Wyczyść historię" FontSize="11" Foreground="{DynamicResource DangerBrush}" />
+                                    <TextBlock Text="Wyczyść historię" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource DangerBrush}" />
                                 </Button>
                             </StackPanel>
                         </Border>
